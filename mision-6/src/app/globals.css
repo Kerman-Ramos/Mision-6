@@ -1,26 +1,55 @@
+/* Tailwind CSS v4 (CSS-first): una sola línea sustituye a las directivas @tailwind de v3 */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Modo oscuro controlado por clase (.dark en <html>).
+ * Permite alternarlo desde BotonTema y persistir la preferencia en localStorage.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/*
+ * Bloque @theme: única fuente de verdad del sistema de diseño de Booble.
+ * Cada token genera automáticamente utilidades de Tailwind (bg-cobalto, text-cian,
+ * rounded-card, animate-entrada-suave...) y variables CSS nativas en :root.
+ */
+@theme {
+  /* Paleta modo claro (contraste WCAG AA >= 4.5:1) */
+  --color-papel: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-tinta: #0f172a;
+  --color-tinta-suave: #334155;
+  --color-cobalto: #1d4ed8;
+  --color-cobalto-hover: #1e40af;
+  --color-borde-claro: #cbd5e1;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Paleta modo oscuro (pizarra profunda + cian eléctrico HUD) */
+  --color-pizarra: #090d16;
+  --color-pizarra-card: #111827;
+  --color-niebla: #f1f5f9;
+  --color-niebla-suave: #94a3b8;
+  --color-cian: #22d3ee;
+  --color-cian-hover: #67e8f9;
+  --color-borde-oscuro: #1e293b;
+
+  /* Tipografías nativas del sistema (cero peticiones externas) */
+  --font-display: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+
+  /* Radios propios del sistema (generan rounded-card y rounded-pill) */
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+
+  /* Animación de entrada usada siempre con motion-safe: y motion-reduce:animate-none */
+  --animate-entrada-suave: entrada-suave 0.55s ease-out both;
+
+  @keyframes entrada-suave {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

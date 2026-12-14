@@ -7,13 +7,13 @@ import { extendTailwindMerge } from "tailwind-merge";
  * un className externo como "rounded-none".
  */
 const twMerge = extendTailwindMerge({
-  extend: {
-    classGroups: {
-      rounded: ["rounded-card", "rounded-pill"],
-    },
-  },
+	extend: {
+		classGroups: {
+			rounded: ["rounded-card", "rounded-pill"],
+		},
+	},
 });
 
 export function cn(...clases) {
-  return twMerge(clsx(clases));
+	return twMerge(clsx(clases));
 }

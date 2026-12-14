@@ -2,7 +2,7 @@
 
 Aplicación full-stack construida con **Next.js 16 (App Router)**, **React 19**, **JavaScript**, **Tailwind CSS v4 (CSS-first)** y **Zod v4**. Combina la consulta en servidor de artículos reales de la Wikipedia en español (informática, matemáticas y ciencia) con un cuaderno personal de notas gestionado mediante Route Handlers propios.
 
-- **URL de producción (Vercel):** https://mision-7.vercel.app
+- **URL de producción (Vercel):** https://mision-7.vercel.app/
 
 ---
 
@@ -34,7 +34,7 @@ src/app/layout.jsx (Server: metadata, navbar)
 
 | Ruta / Endpoint                | Tipo / Estrategia                  | Descripción y códigos HTTP                                                                                      |
 | :----------------------------- | :--------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
-| `/`                            | Server Component (SSG)             | Portada de Booble, buscador híbrido y accesos directos.                                                         |
+| `/`                            | Server Component (SSG)             | Portada minimalista de Booble y buscador híbrido.                                                               |
 | `/explorar`                    | Server Component + layout anidado  | Rejilla de 6 temas recomendados y barra superior persistente.                                                   |
 | `/explorar/[slug]`             | Server Component (ISR 3600 s)      | Ficha de Wikipedia con `await params`, `generateMetadata`, `notFound()`, `loading.jsx`, `error.jsx` y guardado. |
 | `/guardados`                   | Server Component (`force-dynamic`) | Listado del cuaderno personal con edición y borrado en hojas cliente.                                           |

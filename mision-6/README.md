@@ -2,7 +2,7 @@
 
 Aplicación full-stack construida con **Next.js 16 (App Router)**, **React 19**, **JavaScript**, **Tailwind CSS v4 (CSS-first)** y **Zod v4**. Combina la consulta en servidor de artículos reales de la Wikipedia en español (informática, matemáticas y ciencia) con un cuaderno personal de notas gestionado mediante Route Handlers propios.
 
-- **URL de producción (Vercel):** https://mision-7.vercel.app/
+- **URL de producción (Vercel):** https://mision-6.vercel.app/
 
 ---
 
